@@ -1,0 +1,25 @@
+# Example configuration for package registry
+# Copy this file and customize for your package registry setup
+
+# Option 1: Using local path dependencies (current setup)
+# Modules are referenced via path: ../modules/{module_name}
+
+# Option 2: Using git dependencies
+# dependencies:
+#   core_module:
+#     git:
+#       url: https://github.com/your-org/core_module.git
+#       ref: main
+#   home_module:
+#     git:
+#       url: https://github.com/your-org/home_module.git
+#       ref: main
+
+# Option 3: Using pub.dev or private package registry
+# dependencies:
+#   core_module:
+#     hosted:
+#       name: core_module
+#       url: https://your-package-registry.com
+#     version: ^1.0.0
+
