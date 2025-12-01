@@ -1,0 +1,21 @@
+PODS:
+  - ChatModule (1.0.0)
+  - Flutter (1.0.0)
+
+DEPENDENCIES:
+  - ChatModule (from `../../native_modules/chat_module/ios`)
+  - Flutter (from `Flutter`)
+
+EXTERNAL SOURCES:
+  ChatModule:
+    :path: "../../native_modules/chat_module/ios"
+  Flutter:
+    :path: Flutter
+
+SPEC CHECKSUMS:
+  ChatModule: 0c3552dc8e3715ebec2b92659b395ce1318af9d5
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+
+PODFILE CHECKSUM: 4e63f0f86c6e389ca73bf38829333b1803d2205a
+
+COCOAPODS: 1.16.2

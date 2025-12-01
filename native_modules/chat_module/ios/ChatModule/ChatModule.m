@@ -2,15 +2,20 @@
 //  ChatModule.m
 //  Chat Module - Native iOS Sub Module
 //
+//  Note: This Objective-C wrapper is optional
+//  ChatView Swift class is used directly via PlatformView
+//
 
 #import "ChatModule.h"
-#import "ChatModule-Swift.h"
+// Note: ChatModule-Swift.h is auto-generated when building the framework
+// We don't use Objective-C wrapper, ChatView is used directly from Swift
+// #import "ChatModule-Swift.h"
 
 @implementation ChatModule
 
 + (UIViewController *)createChatViewController {
-    ChatViewController *viewController = [[ChatViewController alloc] init];
-    return viewController;
+    // Not used - ChatView is used directly from Swift
+    return nil;
 }
 
 @end

@@ -1,11 +1,12 @@
 import UIKit
 
 /// Chat View - Native iOS Sub Module
-class ChatView: UIView {
+@available(iOS 13.0, *)
+public class ChatView: UIView {
     
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.text = "Native - Chat - Sub Module"
+        label.text = "Native - Chat - Sub Module123"
         label.font = UIFont.boldSystemFont(ofSize: 24)
         label.textAlignment = .center
         label.textColor = .label
@@ -14,12 +15,12 @@ class ChatView: UIView {
         return label
     }()
     
-    override init(frame: CGRect) {
+    public override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
     }
     
-    required init?(coder: NSCoder) {
+    required public init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     

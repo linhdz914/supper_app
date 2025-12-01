@@ -32,6 +32,35 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+  
+  # Chat Module from native_modules
+  pod 'ChatModule', :path => '../../native_modules/chat_module/ios'
+  
+  # React Native dependencies from profile_module
+  # Podfile nằm ở host_app/ios/, cần đi lên 2 cấp để đến supper_app root
+  # Từ host_app/ios/ -> ../../ = supper_app/
+  react_native_path = File.expand_path('../../rn_modules/profile_module/node_modules/react-native', __FILE__)
+  
+  # Verify path exists
+  unless File.exist?(react_native_path)
+    raise "React Native path not found: #{react_native_path}"
+  end
+  
+  # Load React Native Podfile helper  
+  react_native_pods_path = File.join(react_native_path, 'scripts/react_native_pods.rb')
+  unless File.exist?(react_native_pods_path)
+    raise "React Native pods script not found: #{react_native_pods_path}"
+  end
+  require react_native_pods_path
+  
+  # Use React Native pods helper - sẽ tự động resolve tất cả dependencies
+  use_react_native!(
+    :path => react_native_path,
+    :hermes_enabled => true,
+    :fabric_enabled => false,
+    :flipper_configuration => FlipperConfiguration.disabled,
+    :app_path => File.dirname(File.realpath(__FILE__))
+  )
 end
 
 post_install do |installer|

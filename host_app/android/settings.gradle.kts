@@ -24,3 +24,7 @@ plugins {
 }
 
 include(":app")
+
+// Include Chat Module from native_modules
+include(":chatmodule")
+project(":chatmodule").projectDir = File(settingsDir, "../../native_modules/chat_module/android/ChatModule")

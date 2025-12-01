@@ -42,3 +42,8 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Chat Module from native_modules
+    implementation(project(":chatmodule"))
+}

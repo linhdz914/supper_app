@@ -1,8 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
-// Native bridge service - will be implemented when native bridge is ready
-// import '../../../native_bridges/flutter_service.dart';
 
 /// Native Chat Page Wrapper
 class NativeChatPage extends StatelessWidget {
@@ -30,11 +29,15 @@ class IOSChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Use UiKitView to embed native iOS view
     if (Platform.isIOS) {
-      return const NativeChatViewPlaceholder(
-        platform: 'iOS',
+      // Embed native iOS view using UiKitView
+      return UiKitView(
         viewType: 'ChatView',
+        creationParams: <String, dynamic>{},
+        creationParamsCodec: const StandardMessageCodec(),
+        onPlatformViewCreated: (int viewId) {
+          debugPrint('iOS ChatView created with id: $viewId');
+        },
       );
     }
     return const UnsupportedPlatformView();
@@ -47,11 +50,15 @@ class AndroidChatView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Use AndroidView to embed native Android view
     if (Platform.isAndroid) {
-      return const NativeChatViewPlaceholder(
-        platform: 'Android',
+      // Embed native Android view using AndroidView
+      return AndroidView(
         viewType: 'ChatView',
+        creationParams: <String, dynamic>{},
+        creationParamsCodec: const StandardMessageCodec(),
+        onPlatformViewCreated: (int viewId) {
+          debugPrint('Android ChatView created with id: $viewId');
+        },
       );
     }
     return const UnsupportedPlatformView();

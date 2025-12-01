@@ -1,4 +1,6 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 /// React Native Profile Page Wrapper
@@ -18,13 +20,71 @@ class RNProfilePage extends StatelessWidget {
 }
 
 /// React Native Profile View
-class RNProfileView extends StatelessWidget {
+/// Embeds React Native Profile module using PlatformView
+class RNProfileView extends StatefulWidget {
   const RNProfileView({super.key});
 
   @override
+  State<RNProfileView> createState() => _RNProfileViewState();
+}
+
+class _RNProfileViewState extends State<RNProfileView> {
+  @override
   Widget build(BuildContext context) {
     // Use PlatformView to embed React Native view
-    // For now, show placeholder until RN bridge is fully integrated
+    if (Platform.isIOS) {
+      return _buildIOSView();
+    } else if (Platform.isAndroid) {
+      return _buildAndroidView();
+    } else {
+      return _buildPlaceholder();
+    }
+  }
+
+  Widget _buildIOSView() {
+    // iOS: Embed RN view using UiKitView
+    // Note: This requires React Native runtime and bridge setup
+    try {
+      return UiKitView(
+        viewType: 'RNProfileView',
+        creationParams: {
+          'moduleName': 'ProfileModule',
+          'props': <String, dynamic>{},
+        },
+        creationParamsCodec: const StandardMessageCodec(),
+        onPlatformViewCreated: (int viewId) {
+          debugPrint('iOS RNProfileView created with id: $viewId');
+        },
+      );
+    } catch (e) {
+      debugPrint('Error creating iOS RNProfileView: $e');
+      return _buildPlaceholder();
+    }
+  }
+
+  Widget _buildAndroidView() {
+    // Android: Embed RN view using AndroidView
+    // Note: This requires React Native runtime and bridge setup
+    try {
+      return AndroidView(
+        viewType: 'RNProfileView',
+        creationParams: {
+          'moduleName': 'ProfileModule',
+          'props': <String, dynamic>{},
+        },
+        creationParamsCodec: const StandardMessageCodec(),
+        onPlatformViewCreated: (int viewId) {
+          debugPrint('Android RNProfileView created with id: $viewId');
+        },
+      );
+    } catch (e) {
+      debugPrint('Error creating Android RNProfileView: $e');
+      return _buildPlaceholder();
+    }
+  }
+
+  Widget _buildPlaceholder() {
+    // Placeholder fallback
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -54,7 +114,6 @@ class RNProfileView extends StatelessWidget {
           const SizedBox(height: 32),
           ElevatedButton(
             onPressed: () {
-              // Use GoRouter navigation
               if (context.canPop()) {
                 context.pop();
               } else {
@@ -68,24 +127,3 @@ class RNProfileView extends StatelessWidget {
     );
   }
 }
-
-/// Alternative implementation using RNView wrapper
-class RNProfileViewWithBridge extends StatelessWidget {
-  const RNProfileViewWithBridge({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    // When RN bridge is fully integrated, use:
-    // return RNView(
-    //   moduleName: 'profile',
-    //   props: {'userId': '123'},
-    //   onMessage: (data) {
-    //     // Handle messages from RN
-    //   },
-    // );
-    
-    // For now, return placeholder
-    return const RNProfileView();
-  }
-}
-
